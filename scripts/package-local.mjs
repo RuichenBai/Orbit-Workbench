@@ -3,7 +3,7 @@ import {mkdtempSync,renameSync,rmSync} from 'node:fs';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..');
 const archive=path.resolve(root,'../orbit-workbench-local.tar.gz');
-const include=['.gitignore','.gitattributes','README.md','package.json','server.mjs','lib','scripts','dist','config/integrations.json','deploy','docs/local-deployment-design.md','docs/service-integration.md','tests'];
+const include=['.gitignore','.gitattributes','README.md','README.zh-CN.md','package.json','server.mjs','lib','scripts','dist','config/integrations.json','deploy','docs/local-deployment-design.md','docs/deployment.zh-CN.md','docs/service-integration.md','tests'];
 const options={cwd:root,windowsHide:true,encoding:'utf8'};
 const stage=mkdtempSync(path.join(path.dirname(archive),'.orbit-package-'));
 const temporary=path.join(stage,'release.tar.gz');
