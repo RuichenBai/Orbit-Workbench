@@ -1,0 +1,33 @@
+[Unit]
+Description=Orbit local workbench
+After=network.target
+
+[Service]
+Type=simple
+User=orbit
+Group=orbit
+WorkingDirectory=/opt/orbit-workbench
+ExecStart=/usr/bin/node /opt/orbit-workbench/server.mjs
+Environment=NODE_ENV=production
+Environment=ORBIT_DATA_DIR=/var/lib/orbit-workbench
+Environment=ORBIT_PORT=4173
+StateDirectory=orbit-workbench
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/orbit-workbench
+# Deliberately no writable agent directory or arbitrary process execution API.
+# Grant each future agent its own OS/container identity and explicit mounts.
+
+[Install]
+WantedBy=multi-user.target

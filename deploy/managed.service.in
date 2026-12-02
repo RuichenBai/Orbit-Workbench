@@ -1,0 +1,35 @@
+# Managed by Orbit installer: @PREFIX@
+[Unit]
+Description=Orbit local HTTPS workbench
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=orbit-workbench
+Group=orbit-workbench
+WorkingDirectory=@PREFIX@/current
+ExecStart=@NODE@ @PREFIX@/current/server.mjs
+Environment=NODE_ENV=production
+Environment=ORBIT_DATA_DIR=@PREFIX@/data
+Environment=ORBIT_TLS_DIR=@PREFIX@/tls/current
+Environment=ORBIT_LAN_DIR=@PREFIX@/lan
+Environment=ORBIT_PORT=@PORT@
+UMask=0077
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=@PREFIX@/data
+InaccessiblePaths=@PREFIX@/authority @PREFIX@/workspace
+
+[Install]
+WantedBy=multi-user.target
